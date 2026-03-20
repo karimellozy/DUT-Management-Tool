@@ -230,12 +230,6 @@ Run inside Docker:
 docker compose exec backend pytest tests/ -v
 ```
 
-Run locally:
-```bash
-cd backend
-pytest tests/ -v
-```
-
 Coverage includes:
 - port reference parsing
 - enabled speed lookup
@@ -328,21 +322,3 @@ The test suite already cleans DUT data before each class, but if you want a full
 docker compose down -v
 docker compose up --build
 ```
-
-## GitHub Repo Notes
-If you publish this project on GitHub, these settings work well:
-
-### Suggested repository description
-`Full-stack DUT port management tool built with FastAPI, React, PostgreSQL, Docker, and Selenium.`
-
-### Suggested topics
-`fastapi`, `react`, `postgresql`, `docker`, `selenium`, `vite`, `sqlalchemy`, `testing`, `hardware-emulator`
-
-### Good assets to add to the repo
-- a screenshot of the imported DUT dashboard
-- a screenshot of the centered error modal
-- a short GIF showing clickable speed badges updating link load
-
-## Additional Docs
-- `backend/README.md` for backend implementation details
-- `frontend/README.md` for frontend implementation details
