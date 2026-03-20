@@ -1,0 +1,76 @@
+name: dut-management-tool
+
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: database
+    environment:
+      POSTGRES_USER:     dut_user
+      POSTGRES_PASSWORD: dut_pass
+      POSTGRES_DB:       dut_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Creates dut_test_db automatically on first container start
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/init.sh
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dut_user -d dut_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - dut_network
+
+  backend:
+    build: ./backend
+    container_name: backend
+    environment:
+      DATABASE_URL:      postgresql://dut_user:dut_pass@db:5432/dut_db
+      TEST_DATABASE_URL: postgresql://dut_user:dut_pass@db:5432/dut_test_db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dut_network
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    environment:
+      VITE_BACKEND_URL: http://backend:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - dut_network
+
+  ui_tests:
+    build: ./selenium_tests
+    container_name: ui-tests
+    environment:
+      BASE_URL: http://frontend:5173
+      CHROME_BIN: /usr/bin/chromium
+      CHROMEDRIVER_PATH: /usr/bin/chromedriver
+    volumes:
+      - ./selenium_tests:/tests
+    depends_on:
+      - frontend
+    networks:
+      - dut_network
+
+volumes:
+  postgres_data:
+
+networks:
+  dut_network:
+    driver: bridge

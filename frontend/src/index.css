@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  body {
+    @apply bg-bg-900 text-slate-200 font-sans;
+    background-image: 
+      radial-gradient(ellipse at 20% 10%, rgba(6, 182, 212, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(20, 184, 166, 0.03) 0%, transparent 60%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1625; }
+  ::-webkit-scrollbar-thumb { background: #243550; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-800 border border-bg-600 rounded-xl;
+  }
+  .card-header {
+    @apply px-5 py-4 border-b border-bg-600 flex items-center gap-3;
+  }
+  .btn-primary {
+    @apply bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-sm font-semibold
+           px-4 py-2 rounded-lg transition-all duration-200 active:scale-95
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply bg-bg-600 hover:bg-bg-500 text-slate-300 hover:text-white font-mono text-sm
+           px-3 py-2 rounded-lg transition-all duration-200 active:scale-95;
+  }
+  .btn-danger {
+    @apply bg-red-900/40 hover:bg-red-800/60 border border-red-700/50 text-red-400
+           hover:text-red-300 font-mono text-xs px-3 py-1.5 rounded-lg transition-all duration-200;
+  }
+  .label {
+    @apply font-mono text-xs text-slate-500 uppercase tracking-widest;
+  }
+  .tag {
+    @apply font-mono text-xs px-2 py-0.5 rounded-full border;
+  }
+}
