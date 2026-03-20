@@ -158,20 +158,6 @@ docker compose down -v
 | Windows PowerShell | `.\setup.ps1` |
 | Windows CMD | `setup.bat` |
 
-### Option 2: start services manually
-Backend:
-```bash
-cd backend
-uvicorn main:app --reload --port 8000
-```
-
-Frontend:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
 You also need a PostgreSQL instance with:
 
 - database: `dut_db`
